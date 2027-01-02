@@ -309,8 +309,11 @@ public static class Catapult
     // --- Hold ----------------------------------------------------------------
     private static string HoldStill(Aircraft aircraft)
     {
-        Rigidbody deck =
-            aircraft.hit.collider != null ? aircraft.hit.collider.attachedRigidbody : null;
+        float throttle = aircraft.controlInputs.throttle;
+        if (throttle < 0.1f)
+            return $"Not holding, throttle {throttle * 100f:F0}% (needs 10%)";
+
+        Rigidbody deck = aircraft.hit.collider?.attachedRigidbody;
 
         CollectBodies(aircraft);
 

@@ -28,7 +28,8 @@ A BepInEx plugin for **Nuclear Option** that adds a catapult launch to carriers.
 
 - **Alignment guide**: an arrow shows which way to steer, turning from red to green as you line up.
 - **Pre-launch checks**: stopped, brake held, full throttle.
-- **Deck hold**: keeps the aircraft still on the deck while you hold the brake.
+- **Deck hold**: keeps the aircraft still on the deck while you hold the brake with at least 10% throttle.
+- **Wire pullback**: after an arrested landing, rolls you partway back to make room for a catapult launch. Press the brake to stop it.
 - **Launch**: accelerates you down the strip, aiming for 300 km/h before the end.
 - **After takeoff**: adds a little nose-up pitch and levels your wings for a few seconds.
 - **VTOL and swing-wing**: holds these systems in manual while you launch, then restores your previous setting.
@@ -60,6 +61,8 @@ Catapult uses the game's own **Brake** and **Throttle** controls. There is nothi
 3. Stop, hold the brake and set maximum throttle.
 4. Wait for **CATAPULT READY**.
 5. Release the brake to launch.
+
+Below 10% throttle, the brake works as normal and the deck hold stays off.
 
 ### Requirements
 
@@ -100,6 +103,7 @@ Catapult/
 ├── HudText.cs                # HUD status text and pre-launch checks
 ├── HudArrow.cs               # Draws the arrow and circle indicator
 ├── VtolModeLock.cs           # Holds VTOL and swing-wing systems in manual during launch
+├── WirePullback.cs           # Rolls the aircraft back after catching a wire
 └── Debug.cs                  # Debug log toggle + Info/Warn/Error wrappers
 ```
 
